@@ -1,0 +1,939 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RASTA Automation — Industrial Intelligence, Built Sovereign</title>
+<meta name="description" content="Australian-owned industrial cyber-intelligence for Western Australia's critical operators. Platform, services, and training engineered for IEC 62443 and the SOCI Act.">
+<meta property="og:title" content="RASTA Automation — Industrial Intelligence, Built Sovereign">
+<meta property="og:description" content="Australian-owned. Australian-hosted. Engineered for Western Australia's resource sector and critical infrastructure.">
+<meta property="og:type" content="website">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --paper: #F4EFE3;
+  --paper-2: #EBE4D2;
+  --ink: #0B1B2E;
+  --ink-soft: #1E3145;
+  --ink-mute: #4A5566;
+  --ochre: #B84A1F;
+  --ochre-deep: #8E3614;
+  --gold: #A88654;
+  --rule: #C9C0A8;
+  --cream: #F8F4E8;
+  --navy: #0A1A2A;
+  --navy-soft: #122A40;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-weight: 400;
+  font-size: 17px;
+  line-height: 1.55;
+  letter-spacing: -0.005em;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Paper grain texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.35;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.05  0 0 0 0 0.05  0 0 0 0 0.1  0 0 0 0.08 0'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>");
+  mix-blend-mode: multiply;
+}
+
+/* ===== Layout primitives ===== */
+.wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 32px;
+  position: relative;
+  z-index: 2;
+}
+
+.eyebrow {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ochre);
+  font-weight: 500;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Fraunces', serif;
+  font-weight: 400;
+  font-variation-settings: "opsz" 144;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  line-height: 1.04;
+}
+
+.serif { font-family: 'Fraunces', serif; }
+.mono  { font-family: 'IBM Plex Mono', monospace; }
+.italic { font-style: italic; }
+
+/* ============================== NAV ============================== */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 18px 0;
+  backdrop-filter: blur(12px) saturate(1.4);
+  -webkit-backdrop-filter: blur(12px) saturate(1.4);
+  background: rgba(244, 239, 227, 0.78);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+nav.scrolled {
+  border-bottom-color: var(--rule);
+  background: rgba(244, 239, 227, 0.92);
+}
+nav .wrap { display: flex; align-items: center; justify-content: space-between; }
+.logo {
+  display: flex; align-items: center; gap: 12px;
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-decoration: none;
+}
+.logo-mark {
+  width: 32px; height: 32px; position: relative;
+  display: inline-block;
+}
+.logo-mark::before {
+  content: ''; position: absolute; inset: 0;
+  background: var(--ochre);
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+}
+.logo-mark::after {
+  content: ''; position: absolute;
+  inset: 9px;
+  background: var(--gold);
+  border-radius: 50%;
+  border: 2px solid var(--cream);
+}
+.nav-links { display: flex; gap: 32px; align-items: center; }
+.nav-links a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  position: relative;
+  transition: color 0.2s ease;
+}
+.nav-links a:hover { color: var(--ochre); }
+.nav-cta {
+  padding: 10px 20px;
+  background: var(--ink);
+  color: var(--paper) !important;
+  border-radius: 999px;
+  font-weight: 500;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.nav-cta:hover { background: var(--ochre); color: var(--cream) !important; transform: translateY(-1px); }
+
+@media (max-width: 800px) {
+  .nav-links a:not(.nav-cta) { display: none; }
+  .logo { font-size: 18px; gap: 8px; }
+  .logo-mark { width: 26px; height: 26px; }
+  .logo-mark::after { inset: 7px; border-width: 1.5px; }
+  .nav-cta { padding: 8px 16px; font-size: 13px; white-space: nowrap; }
+  .wrap { padding: 0 22px; }
+}
+
+/* ============================== HERO ============================== */
+.hero {
+  padding: 200px 0 140px;
+  position: relative;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 60px;
+  align-items: end;
+}
+@media (min-width: 1000px) {
+  .hero-grid { grid-template-columns: 1.4fr 0.6fr; }
+}
+.hero-headline {
+  font-size: clamp(48px, 8.5vw, 124px);
+  line-height: 0.92;
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  font-variation-settings: "opsz" 144;
+  margin: 24px 0 32px;
+}
+.hero-headline .italic {
+  font-style: italic;
+  font-weight: 300;
+  color: var(--ochre);
+  display: inline-block;
+}
+.hero-sub {
+  font-size: 19px;
+  color: var(--ink-soft);
+  max-width: 540px;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+}
+.hero-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding-bottom: 12px;
+}
+.hero-meta-item {
+  border-left: 2px solid var(--ochre);
+  padding-left: 16px;
+}
+.hero-meta-item .label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--ink-mute);
+  margin-bottom: 6px;
+}
+.hero-meta-item .value {
+  font-family: 'Fraunces', serif;
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: -0.015em;
+}
+
+.hero-cta-row {
+  margin-top: 40px;
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 26px;
+  border-radius: 999px;
+  font-weight: 500;
+  font-size: 15px;
+  text-decoration: none;
+  transition: all 0.25s ease;
+  border: 1.5px solid transparent;
+  letter-spacing: -0.005em;
+}
+.btn-primary { background: var(--ink); color: var(--paper); }
+.btn-primary:hover { background: var(--ochre); transform: translateY(-2px); box-shadow: 0 18px 40px -20px rgba(184,74,31,0.5); }
+.btn-ghost { color: var(--ink); border-color: var(--rule); }
+.btn-ghost:hover { border-color: var(--ink); }
+.btn .arrow { transition: transform 0.25s ease; }
+.btn:hover .arrow { transform: translateX(4px); }
+
+/* Hero bottom: ticker */
+.ticker {
+  margin-top: 140px;
+  padding-top: 32px;
+  border-top: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+}
+@media (min-width: 800px) {
+  .ticker { grid-template-columns: repeat(4, 1fr); }
+}
+.ticker-item .num {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(42px, 5vw, 64px);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  font-variation-settings: "opsz" 144;
+  display: block;
+  line-height: 1;
+}
+.ticker-item .num sup {
+  font-size: 0.5em;
+  color: var(--ochre);
+  vertical-align: super;
+  letter-spacing: 0;
+}
+.ticker-item .label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--ink-mute);
+  margin-top: 12px;
+  display: block;
+}
+
+/* ============================== SECTIONS ============================== */
+section { padding: 120px 0; position: relative; }
+.section-head {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin-bottom: 70px;
+}
+@media (min-width: 900px) {
+  .section-head { grid-template-columns: 0.4fr 1fr; gap: 60px; }
+}
+.section-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  letter-spacing: 0.15em;
+  color: var(--ochre);
+  text-transform: uppercase;
+}
+.section-num::before { content: ''; display: inline-block; width: 32px; height: 1px; background: var(--ochre); vertical-align: middle; margin-right: 12px; }
+.section-title {
+  font-size: clamp(36px, 5vw, 64px);
+  line-height: 1.0;
+  letter-spacing: -0.03em;
+  font-weight: 400;
+  max-width: 12ch;
+}
+.section-title.wide { max-width: 18ch; }
+.section-lead {
+  font-size: 18px;
+  color: var(--ink-soft);
+  max-width: 60ch;
+  line-height: 1.55;
+  margin-top: 20px;
+  font-weight: 400;
+}
+
+/* ============================== PILLARS ============================== */
+.pillars {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  border-top: 1px solid var(--rule);
+}
+@media (min-width: 900px) { .pillars { grid-template-columns: repeat(3, 1fr); } }
+.pillar {
+  padding: 48px 36px;
+  border-bottom: 1px solid var(--rule);
+  position: relative;
+  transition: background 0.3s ease;
+}
+@media (min-width: 900px) {
+  .pillar { border-bottom: none; border-right: 1px solid var(--rule); }
+  .pillar:last-child { border-right: none; }
+}
+.pillar:hover { background: var(--paper-2); }
+.pillar-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  color: var(--ochre);
+  margin-bottom: 24px;
+}
+.pillar h3 {
+  font-size: 32px;
+  margin-bottom: 16px;
+  letter-spacing: -0.02em;
+}
+.pillar h3 .italic { font-style: italic; font-weight: 300; }
+.pillar-text {
+  color: var(--ink-soft);
+  margin-bottom: 28px;
+  line-height: 1.55;
+}
+.pillar-list { list-style: none; }
+.pillar-list li {
+  padding: 12px 0;
+  border-top: 1px solid var(--rule);
+  font-size: 14px;
+  color: var(--ink-soft);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 400;
+}
+.pillar-list li::before {
+  content: attr(data-tag);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  color: var(--ochre);
+  margin-right: 16px;
+  letter-spacing: 0.1em;
+}
+
+/* ============================== INDUSTRIES ============================== */
+.industries {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+@media (min-width: 900px) { .industries { grid-template-columns: repeat(3, 1fr); } }
+.industry {
+  padding: 40px 28px;
+  border-bottom: 1px solid var(--rule);
+  border-right: 1px solid var(--rule);
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s ease;
+}
+.industry:hover { background: var(--paper-2); }
+.industry:nth-child(2n) { border-right: 0; }
+@media (min-width: 900px) {
+  .industry { border-right: 1px solid var(--rule) !important; }
+  .industry:nth-child(3n) { border-right: 0 !important; }
+}
+.industry-icon {
+  width: 36px; height: 36px;
+  margin-bottom: 24px;
+  color: var(--ochre);
+}
+.industry h4 {
+  font-size: 22px;
+  margin-bottom: 8px;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+}
+.industry p {
+  font-size: 14px;
+  color: var(--ink-mute);
+  line-height: 1.5;
+}
+
+/* ============================== PRODUCTS ============================== */
+.products {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+@media (min-width: 600px) { .products { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1000px) { .products { grid-template-columns: repeat(5, 1fr); } }
+.product {
+  background: var(--cream);
+  border: 1px solid var(--rule);
+  padding: 24px 20px;
+  border-radius: 4px;
+  transition: all 0.25s ease;
+  position: relative;
+  cursor: default;
+}
+.product:hover {
+  border-color: var(--ink);
+  transform: translateY(-3px);
+  box-shadow: 0 24px 60px -32px rgba(11,27,46,0.35);
+}
+.product .pn {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--ochre);
+  letter-spacing: 0.12em;
+}
+.product .name {
+  font-family: 'Fraunces', serif;
+  font-size: 21px;
+  font-weight: 500;
+  margin: 12px 0 8px;
+  letter-spacing: -0.01em;
+}
+.product .desc {
+  font-size: 13px;
+  color: var(--ink-mute);
+  line-height: 1.45;
+}
+
+/* ============================== SOVEREIGN BAND (DARK) ============================== */
+.sovereign {
+  background: var(--navy);
+  color: var(--cream);
+  margin: 0;
+  position: relative;
+  overflow: hidden;
+}
+.sovereign::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.05 0'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>");
+  opacity: 0.5;
+  pointer-events: none;
+}
+.sovereign .wrap { position: relative; z-index: 1; }
+.sovereign h2 {
+  color: var(--cream);
+  font-size: clamp(36px, 6vw, 80px);
+  max-width: 22ch;
+  letter-spacing: -0.03em;
+  line-height: 1.0;
+}
+.sovereign h2 .italic { color: var(--ochre); font-style: italic; font-weight: 300; }
+.sovereign .section-num { color: var(--ochre); }
+.sovereign .section-num::before { background: var(--ochre); }
+.sovereign .section-lead { color: rgba(248,244,232,0.75); }
+
+.standards-row {
+  margin-top: 70px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0;
+  border-top: 1px solid rgba(248,244,232,0.15);
+  border-bottom: 1px solid rgba(248,244,232,0.15);
+}
+@media (min-width: 700px) { .standards-row { grid-template-columns: repeat(4, 1fr); } }
+.standard {
+  padding: 28px 20px;
+  border-right: 1px solid rgba(248,244,232,0.15);
+  border-bottom: 1px solid rgba(248,244,232,0.15);
+}
+@media (min-width: 700px) {
+  .standard:nth-child(4n) { border-right: 0; }
+  .standard:nth-last-child(-n+4) { border-bottom: 0; }
+}
+.standard:nth-child(2n) { border-right: 0; }
+@media (min-width: 700px) { .standard:nth-child(2n) { border-right: 1px solid rgba(248,244,232,0.15); } }
+
+.standard .code {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--ochre);
+  letter-spacing: 0.15em;
+  margin-bottom: 8px;
+}
+.standard .name {
+  font-family: 'Fraunces', serif;
+  font-size: 18px;
+  color: var(--cream);
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+/* ============================== CTA ============================== */
+.cta-band {
+  background: var(--paper-2);
+  padding: 120px 0;
+  border-top: 1px solid var(--rule);
+}
+.cta-band h2 {
+  font-size: clamp(38px, 6vw, 84px);
+  letter-spacing: -0.035em;
+  line-height: 1.0;
+  max-width: 22ch;
+  margin-bottom: 36px;
+}
+.cta-band h2 .italic { color: var(--ochre); font-style: italic; font-weight: 300; }
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+  margin-top: 60px;
+  padding-top: 50px;
+  border-top: 1px solid var(--rule);
+}
+@media (min-width: 800px) { .contact-grid { grid-template-columns: repeat(3, 1fr); } }
+.contact-item .label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--ink-mute);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.contact-item .value {
+  font-family: 'Fraunces', serif;
+  font-size: 22px;
+  color: var(--ink);
+  letter-spacing: -0.015em;
+  font-weight: 500;
+}
+.contact-item a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--rule); transition: border-color 0.2s; }
+.contact-item a:hover { border-color: var(--ochre); color: var(--ochre); }
+
+/* ============================== FOOTER ============================== */
+footer {
+  background: var(--navy);
+  color: rgba(248,244,232,0.75);
+  padding: 60px 0 32px;
+  font-size: 13px;
+}
+footer .wrap {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 30px;
+}
+@media (min-width: 800px) { footer .wrap { grid-template-columns: 1.5fr 1fr 1fr 1fr; } }
+footer h5 {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ochre);
+  margin-bottom: 16px;
+  font-weight: 500;
+}
+footer .logo { color: var(--cream); margin-bottom: 16px; }
+footer .col p, footer .col a {
+  display: block;
+  color: rgba(248,244,232,0.65);
+  text-decoration: none;
+  margin-bottom: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+footer .col a:hover { color: var(--ochre); }
+.footer-base {
+  margin-top: 50px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(248,244,232,0.15);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: rgba(248,244,232,0.5);
+}
+
+/* ============================== REVEAL ANIMATIONS ============================== */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+.reveal.in { opacity: 1; transform: translateY(0); }
+.reveal-stagger > * { opacity: 0; transform: translateY(20px); transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+.reveal-stagger.in > * { opacity: 1; transform: translateY(0); }
+.reveal-stagger.in > *:nth-child(1) { transition-delay: 0.05s; }
+.reveal-stagger.in > *:nth-child(2) { transition-delay: 0.15s; }
+.reveal-stagger.in > *:nth-child(3) { transition-delay: 0.25s; }
+.reveal-stagger.in > *:nth-child(4) { transition-delay: 0.35s; }
+.reveal-stagger.in > *:nth-child(5) { transition-delay: 0.45s; }
+.reveal-stagger.in > *:nth-child(6) { transition-delay: 0.55s; }
+.reveal-stagger.in > *:nth-child(7) { transition-delay: 0.65s; }
+.reveal-stagger.in > *:nth-child(8) { transition-delay: 0.75s; }
+.reveal-stagger.in > *:nth-child(9) { transition-delay: 0.85s; }
+.reveal-stagger.in > *:nth-child(10) { transition-delay: 0.95s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .reveal-stagger > * { opacity: 1 !important; transform: none !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================== NAV ============================== -->
+<nav id="nav">
+  <div class="wrap">
+    <a href="#top" class="logo">
+      <span class="logo-mark"></span>
+      <span>RASTA<span style="color:var(--ochre); font-weight:400;"> Automation</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="#approach">Approach</a>
+      <a href="#industries">Industries</a>
+      <a href="#products">Products</a>
+      <a href="#sovereign">Sovereign</a>
+      <a href="#contact" class="nav-cta">Get in touch</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============================== HERO ============================== -->
+<header id="top" class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="reveal-stagger">
+        <div class="eyebrow">Perth · Western Australia · Est. 2026</div>
+        <h1 class="hero-headline">
+          Industrial<br>
+          intelligence,<br>
+          <span class="italic">built sovereign.</span>
+        </h1>
+        <p class="hero-sub">
+          We build the platform, deliver the engineering, and train the people Western
+          Australia&rsquo;s critical operators rely on — entirely Australian-owned, Australian-hosted,
+          and engineered against IEC 62443 and the Security of Critical Infrastructure Act.
+        </p>
+        <div class="hero-cta-row">
+          <a href="#contact" class="btn btn-primary">Start a conversation <span class="arrow">→</span></a>
+          <a href="#approach" class="btn btn-ghost">How we work</a>
+        </div>
+      </div>
+
+      <aside class="hero-meta reveal">
+        <div class="hero-meta-item">
+          <div class="label">Headquarters</div>
+          <div class="value">Perth, Western Australia</div>
+        </div>
+        <div class="hero-meta-item">
+          <div class="label">Data sovereignty</div>
+          <div class="value">100% Australian-hosted</div>
+        </div>
+        <div class="hero-meta-item">
+          <div class="label">Engineered to</div>
+          <div class="value">IEC 62443 · SOCI · AESCSF</div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="ticker reveal">
+      <div class="ticker-item"><span class="num">6</span><span class="label">Layer stack</span></div>
+      <div class="ticker-item"><span class="num">10</span><span class="label">Products</span></div>
+      <div class="ticker-item"><span class="num">75<sup>+</sup></span><span class="label">Australian jobs by 2030</span></div>
+      <div class="ticker-item"><span class="num">88<sup>%</sup></span><span class="label">Local hiring target</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- ============================== APPROACH ============================== -->
+<section id="approach">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="section-num">01 / Approach</div>
+      </div>
+      <div>
+        <h2 class="section-title">One capability,<br>three ways<br><span style="font-style:italic; font-weight:300; color:var(--ochre);">to engage.</span></h2>
+        <p class="section-lead">Buy the platform, hire the team, or train your people — most of our customers do all three. Every pillar shares the same intellectual property, the same data plane, and the same Perth-based delivery crew.</p>
+      </div>
+    </div>
+
+    <div class="pillars reveal-stagger">
+      <div class="pillar">
+        <div class="pillar-num">01 — Platform</div>
+        <h3>Industrial<br><span class="italic">digital stack.</span></h3>
+        <p class="pillar-text">Ten productised modules built on a six-layer reference architecture. Multi-tenant, Australian-hosted, vendor-neutral.</p>
+        <ul class="pillar-list">
+          <li data-tag="L1-L2">OT connectivity & secure ingestion</li>
+          <li data-tag="L3-L4">Normalisation & data platform</li>
+          <li data-tag="L5-L6">AI intelligence & orchestration</li>
+        </ul>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">02 — Services</div>
+        <h3>Engineering<br><span class="italic">that ships.</span></h3>
+        <p class="pillar-text">Senior practitioners, not subcontractors. OT cyber assessments, automation engineering, applied AI, 24×7 managed detection.</p>
+        <ul class="pillar-list">
+          <li data-tag="ASSURE">IEC 62443 architecture & uplift</li>
+          <li data-tag="BUILD">Custom LLM & ML model engineering</li>
+          <li data-tag="DEFEND">Managed detection from Perth</li>
+        </ul>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">03 — Training</div>
+        <h3>Workforce,<br><span class="italic">not whitepapers.</span></h3>
+        <p class="pillar-text">Australia faces a documented industrial cyber skills shortage. We build the people, not just the tools.</p>
+        <ul class="pillar-list">
+          <li data-tag="LAB">Digital training environment</li>
+          <li data-tag="RANGE">Reproducible cyber-range scenarios</li>
+          <li data-tag="EDU">University & TAFE pathways</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== INDUSTRIES ============================== -->
+<section id="industries" style="padding-top: 60px;">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="section-num">02 / Industries</div>
+      </div>
+      <div>
+        <h2 class="section-title wide">Where Western Australia <span style="font-style:italic; font-weight:300; color:var(--ochre);">runs.</span></h2>
+        <p class="section-lead">From the Pilbara to the South West, our customers operate the assets that make the state&rsquo;s economy. SOCI Act obligations are now legally binding for every sector below.</p>
+      </div>
+    </div>
+
+    <div class="industries reveal-stagger">
+      <div class="industry">
+        <svg class="industry-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21l4-12 5 3 4-8 5 17z"/></svg>
+        <h4>Mining & Critical Minerals</h4>
+        <p>Iron ore, gold, lithium, rare earths. Autonomous haulage. Remote operations centres.</p>
+      </div>
+      <div class="industry">
+        <svg class="industry-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2v20M5 9a7 7 0 0114 0c0 4-7 13-7 13S5 13 5 9z"/></svg>
+        <h4>Oil, Gas & LNG</h4>
+        <p>North West Shelf operators, downstream processing, offshore platforms.</p>
+      </div>
+      <div class="industry">
+        <svg class="industry-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3c4 5 6 9 6 12a6 6 0 11-12 0c0-3 2-7 6-12z"/></svg>
+        <h4>Water Utilities</h4>
+        <p>Desalination, treatment, distribution SCADA. Chemical-dose assurance.</p>
+      </div>
+      <div class="industry">
+        <svg class="industry-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 17h20M5 17V9l7-4 7 4v8M9 17v-6h6v6"/></svg>
+        <h4>Ports & Logistics</h4>
+        <p>Fremantle, Dampier, Port Hedland — automated quayside and rail interfaces.</p>
+      </div>
+      <div class="industry">
+        <svg class="industry-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 2L5 14h6l-1 8 9-13h-6z"/></svg>
+        <h4>Energy & Renewables</h4>
+        <p>SWIS, microgrids, solar farms, hydrogen pilots, battery storage at scale.</p>
+      </div>
+      <div class="industry">
+        <svg class="industry-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="7" width="18" height="13" rx="1"/><path d="M8 7V4h8v3M3 13h18"/></svg>
+        <h4>Manufacturing & Agri-food</h4>
+        <p>Grain handlers, alumina refineries, food processors, AUKUS-adjacent suppliers.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== PRODUCTS ============================== -->
+<section id="products">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="section-num">03 / Products</div>
+      </div>
+      <div>
+        <h2 class="section-title wide">Ten ways to start. <span style="font-style:italic; font-weight:300; color:var(--ochre);">One platform.</span></h2>
+        <p class="section-lead">Modules deploy independently or together. Most customers begin with one and expand to four within two years. All subscriptions are per-plant, per-asset, or per-cohort — never per-seat.</p>
+      </div>
+    </div>
+
+    <div class="products reveal-stagger">
+      <div class="product"><div class="pn">P-01</div><div class="name">ShiftLog AI</div><div class="desc">Operator copilot and intelligent shift handover.</div></div>
+      <div class="product"><div class="pn">P-02</div><div class="name">MicroSARS</div><div class="desc">OT micro-segmentation and asset risk scoring.</div></div>
+      <div class="product"><div class="pn">P-03</div><div class="name">ComplianceKit</div><div class="desc">Automated SOCI, AESCSF & IEC 62443 evidence.</div></div>
+      <div class="product"><div class="pn">P-04</div><div class="name">AssetPulse</div><div class="desc">Predictive maintenance on the digital-twin runtime.</div></div>
+      <div class="product"><div class="pn">P-05</div><div class="name">EnergyLens</div><div class="desc">Emissions intelligence and decarbonisation modelling.</div></div>
+      <div class="product"><div class="pn">P-06</div><div class="name">PermitAI</div><div class="desc">Permit-to-work and lockout/tagout assurance.</div></div>
+      <div class="product"><div class="pn">P-07</div><div class="name">SupplierGuard</div><div class="desc">Industrial supply-chain risk and third-party access.</div></div>
+      <div class="product"><div class="pn">P-08</div><div class="name">WaterWatch</div><div class="desc">Utility-specific anomaly and SCADA assurance.</div></div>
+      <div class="product"><div class="pn">P-09</div><div class="name">TrainSim AI</div><div class="desc">Cyber-range simulator and digital training labs.</div></div>
+      <div class="product"><div class="pn">P-10</div><div class="name">FleetIQ</div><div class="desc">Mining haulage, mobile fleet, and remote-vehicle telemetry.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== SOVEREIGN ============================== -->
+<section id="sovereign" class="sovereign">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="section-num">04 / Sovereign</div>
+      </div>
+      <div>
+        <h2>Australian-owned.<br>Australian-hosted.<br><span class="italic">Australian-trained.</span></h2>
+        <p class="section-lead">Every line of code we ship is written in Australia. Every byte of customer telemetry stays in Australian sovereign cloud. Every dollar of payroll, super, and tax we pay flows into the Australian economy. We measure success by how many Australians can do this work alongside us.</p>
+      </div>
+    </div>
+
+    <div class="standards-row reveal-stagger">
+      <div class="standard"><div class="code">IEC 62443</div><div class="name">Industrial cybersecurity (SL2/SL3)</div></div>
+      <div class="standard"><div class="code">SOCI ACT 2018</div><div class="name">Critical infrastructure obligations</div></div>
+      <div class="standard"><div class="code">AESCSF</div><div class="name">Energy sector cyber framework</div></div>
+      <div class="standard"><div class="code">ASD ESSENTIAL 8</div><div class="name">Government baseline mitigations</div></div>
+      <div class="standard"><div class="code">ISO 27001</div><div class="name">Information security management</div></div>
+      <div class="standard"><div class="code">PRIVACY ACT 1988</div><div class="name">Australian data sovereignty</div></div>
+      <div class="standard"><div class="code">OCSF v1.3</div><div class="name">Open cybersecurity schema</div></div>
+      <div class="standard"><div class="code">NIST CSF 2.0</div><div class="name">Risk-based governance</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== CTA / CONTACT ============================== -->
+<section id="contact" class="cta-band">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="section-num">05 / Contact</div>
+      <h2 style="margin-top: 24px;">Have an asset, a deadline,<br>or a regulator <span class="italic">on your back?</span></h2>
+      <p class="section-lead" style="max-width: 70ch;">
+        We&rsquo;ll spend the first conversation listening. A short call with our engineering principal will tell us — and you — whether we can help. If we&rsquo;re not the right partner, we&rsquo;ll tell you who is.
+      </p>
+
+      <div class="hero-cta-row" style="margin-top: 32px;">
+        <a href="mailto:hello@rastaautomation.com.au" class="btn btn-primary">hello@rastaautomation.com.au <span class="arrow">→</span></a>
+        <a href="https://www.linkedin.com/company/rasta-automation" class="btn btn-ghost">LinkedIn</a>
+      </div>
+    </div>
+
+    <div class="contact-grid reveal-stagger">
+      <div class="contact-item">
+        <div class="label">Email</div>
+        <div class="value"><a href="mailto:hello@rastaautomation.com.au">hello@rastaautomation.com.au</a></div>
+      </div>
+      <div class="contact-item">
+        <div class="label">Office</div>
+        <div class="value">Perth CBD<br><span style="font-size:14px; font-family:'IBM Plex Sans'; color:var(--ink-mute); letter-spacing:0;">Western Australia 6000</span></div>
+      </div>
+      <div class="contact-item">
+        <div class="label">By appointment</div>
+        <div class="value">Mon&ndash;Fri · 9:00 to 17:30 AWST</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== FOOTER ============================== -->
+<footer>
+  <div class="wrap">
+    <div class="col">
+      <a href="#top" class="logo">
+        <span class="logo-mark"></span>
+        <span>RASTA<span style="color:var(--ochre); font-weight:400;"> Automation</span></span>
+      </a>
+      <p style="margin-top: 16px; max-width: 32ch;">
+        Australian-owned industrial cyber-intelligence for Western Australia&rsquo;s critical infrastructure operators.
+      </p>
+    </div>
+    <div class="col">
+      <h5>Capabilities</h5>
+      <a href="#approach">Platform</a>
+      <a href="#approach">Services</a>
+      <a href="#approach">Training</a>
+      <a href="#products">Products</a>
+    </div>
+    <div class="col">
+      <h5>Industries</h5>
+      <a href="#industries">Mining</a>
+      <a href="#industries">Oil &amp; Gas</a>
+      <a href="#industries">Water</a>
+      <a href="#industries">Ports</a>
+      <a href="#industries">Energy</a>
+    </div>
+    <div class="col">
+      <h5>Reach us</h5>
+      <a href="mailto:hello@rastaautomation.com.au">hello@rastaautomation.com.au</a>
+      <a href="#contact">Perth, Western Australia</a>
+      <a href="https://www.linkedin.com/company/rasta-automation">LinkedIn</a>
+    </div>
+  </div>
+  <div class="wrap footer-base">
+    <span>© 2026 RASTA AUTOMATION PTY LTD · ABN PENDING REGISTRATION</span>
+    <span>WEBSITE V1.0 · ISSUED MAY 2026</span>
+  </div>
+</footer>
+
+<script>
+// Sticky nav border
+const nav = document.getElementById('nav');
+const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 24);
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+
+// Reveal on scroll
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { threshold: 0.12, rootMargin: '0px 0px -10% 0px' });
+document.querySelectorAll('.reveal, .reveal-stagger').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
